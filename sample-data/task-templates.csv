@@ -1,0 +1,15 @@
+Task,Owner role,Days from start,Applies to
+Confirm signed contract is in the HRIS,People,-14,All
+Order laptop,IT,-10,All
+Ship laptop to home address,IT,-7,Remote
+Brief the buddy,Manager,-5,All
+Create Google and Slack accounts,IT,-3,All
+Send first-week calendar invites,Manager,-3,All
+Book desk and access card,Office,-2,Stockholm
+Book desk and access card,Office,-2,London
+Book desk and access card,Office,-2,New York
+Run welcome session,People,0,All
+Buddy lunch,Buddy,0,All
+Agree 30-day goals,Manager,5,All
+30-day check-in,People,30,All
+Probation / 90-day review,Manager,90,All
