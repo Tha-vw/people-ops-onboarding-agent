@@ -3,6 +3,8 @@
 AI-assisted new-hire onboarding with a human in the loop.
 Built with n8n, Claude (Anthropic), Google Workspace and Slack.
 
+https://github.com/user-attachments/assets/92051402-35fe-40c2-b351-c62bb33c57d1
+
 > · Practice project · Details are fictional.
 
 ## What it does
