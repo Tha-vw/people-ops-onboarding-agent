@@ -22,7 +22,7 @@ https://github.com/user-attachments/assets/92051402-35fe-40c2-b351-c62bb33c57d1
 - **Tested against misuse:** incomplete data, prompt injection, sensitive information.
 
 
-![image alt](https://github.com/Tha-vw/people-ops-onboarding-agent/blob/d7c7610127873e993c98638fbeee8e6a4d2c43cb/Screenshot%202026-11-26%20at%2017.54.03.png)
+![image alt](https://github.com/Tha-vw/people-ops-onboarding-agent/blob/25413db87e7b02da268d17edec3ea57a31af6241/images/Onboarding%20workflow.png)
 
 ## How it would run in a real company
 
