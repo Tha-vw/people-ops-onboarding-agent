@@ -1,0 +1,147 @@
+{
+  "name": "Onboarding agent – daily reminders",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "=0 8 * * 1-5"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        0,
+        0
+      ],
+      "id": "0fcb98fd-dd4b-46be-b731-41415a66735a",
+      "name": "Schedule Trigger"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "YOUR_GOOGLE_SHEET_ID",
+          "mode": "list",
+          "cachedResultName": "Onboarding Lab",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/YOUR_GOOGLE_SHEET_ID/edit"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 153581128,
+          "mode": "list",
+          "cachedResultName": "Onboarding Tasks",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/YOUR_GOOGLE_SHEET_ID/edit#gid=153581128"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        224,
+        0
+      ],
+      "id": "ae59a86b-142d-4ed5-af7d-79c0e45e0f02",
+      "name": "Read tasks",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "REPLACE_WITH_YOUR_CREDENTIAL",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const today = $today.toISODate();\nconst due = $input.all().filter(i =>\n  i.json['Status'] !== 'Done' && i.json['Due date'] && i.json['Due date'] <= today);\n \nif (due.length === 0) return []; // nothing due: the workflow stops quietly\n \nconst lines = due\n  .sort((a, b) => a.json['Due date'].localeCompare(b.json['Due date']))\n  .map(i => `• ${i.json['Due date']} – ${i.json['Task']} (${i.json['Owner']}, for ${i.json['Hire name']})`);\n \nreturn [{ json: { text: `*Onboarding tasks due or overdue: ${due.length}*\\n` + lines.join('\\n') } }];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        448,
+        0
+      ],
+      "id": "8379fd9b-6a55-407a-bc06-d2fcb4ed51cf",
+      "name": "Due or overdue"
+    },
+    {
+      "parameters": {
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "YOUR_SLACK_CHANNEL_ID_PEOPLE_OPS_APPROVALS",
+          "mode": "list",
+          "cachedResultName": "people-ops-approvals"
+        },
+        "text": "={{ $json.text }}",
+        "otherOptions": {}
+      },
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.7,
+      "position": [
+        672,
+        0
+      ],
+      "id": "106aa310-7338-4d56-8917-dfc185787399",
+      "name": "Send a message",
+      "credentials": {
+        "slackApi": {
+          "id": "REPLACE_WITH_YOUR_CREDENTIAL",
+          "name": "Slack account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "Read tasks",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read tasks": {
+      "main": [
+        [
+          {
+            "node": "Due or overdue",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Due or overdue": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "timeSavedMode": "fixed",
+    "callerPolicy": "workflowsFromSameOwner",
+    "availableInMCP": false
+  },
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "nodeGroups": [],
+  "tags": []
+}
