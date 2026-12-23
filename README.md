@@ -189,8 +189,6 @@ GDPR, EU AI Act and Swedish co-determination (MBL) considerations, risks and con
 
 ## About me
 **Thaiz Wyns** – People Operations, building AI workflows for People processes.
-[LinkedIn](https://www.linkedin.com/in/YOUR-PROFILE)
+[LinkedIn](https://www.linkedin.com/in/thaiz-wyns)
 
-
-https://github.com/user-attachments/assets/dfe448c5-ec37-4d91-ade4-89aa4be01e35
 
